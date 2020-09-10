@@ -1,6 +1,6 @@
 # PRIME - OpenShift 4 Transition
 
-As required by the BC Dev Exchange, the PRIME project will be moving from OpenShift 3 to OpenShift 4 between September 2020 to February 2021. This transition will require a significant rewrite of our pipeline, as there are a number of changes incoming that will render certain components non-functional.
+As required by the BCDevExchange, the PRIME project will be moving from OpenShift 3 to OpenShift 4 between the period from September 2020 to February 2021. While some items will remain unchanged as they are not impacted, there are changes from both OpenShift and the BCDevExchange's Platform Services team that will force us to necessarily alter or re-write certain components within our pipeline.
 
 ## Impacting Changes
 
@@ -9,7 +9,7 @@ As required by the BC Dev Exchange, the PRIME project will be moving from OpenSh
 * **Any resources**, including but not limited to, Secrets, and Config Maps.
  
 ### OpenShift related changes
-1. **Service Catalog will not be available**: OpenShift 4 will see the end of the service catalog, therefore requiring all services and apps to be deployed via some form of Infrastructure as Code (IaC).
+1. **Service Catalog will no longer be available**: OpenShift 4 will see the end of the Service Catalog, and will unfortunately leave PRIME unable to leverage any services supported by the BCDevExchange Platform Services. Therefore, all services and apps will need to be deployed via some form of Infrastructure as Code (IaC). This will need to be taken into account as part of our future deployment of Patroni, the choice made by the PRIME team as the high availability solution for the application's PostgreSQL database. While this was supported and provided by Platform Services via the Service Catalog, PRIME will now be responsible for implementing it instead.
 2. **Local storage will now need to be implemented with the Local Storage Operator**, in lieu of the Local Storage Provisioner Method in 3.11. While none of the components of the PRIME app have been found to utilize it, it is still an important change noted in Red Hat's documentation of the differences between OpenShift 3 and 4.
 
 ### BCDevExchange Platform Services related changes
@@ -45,3 +45,6 @@ As data will differ between the two platforms, a small outage window (of approx.
 * Metabase PostgreSQL database
 * PRIME PostgreSQL database
 * Document Manager stored documents (if possible)
+
+#### Note on expected amount of time to transfer
+Although mentioned that the transfer window goes into February 2021 before the BCDevExchange shuts down the OpenShift 3 platform, PRIME should not require the entire period, but would benefit from an extended period to help work out any kinks in the new pipeline, as well as potentially aiding the Platform Services team with finding bugs/issues. The necessary amount of on this transition will be defined by the estimated tickets' complexity and difficulty that are required to complete it.
