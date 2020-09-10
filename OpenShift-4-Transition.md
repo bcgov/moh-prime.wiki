@@ -27,7 +27,7 @@ GitHub Actions supports PRIME's DevOps approach; our pipeline should be heavily 
 
 GitHub Actions are written in YAML, a format already known to the PRIME team and currently in use for its OpenShift templates.
 
-#### 2. Replace Bash shell scripts, if appropriate, to another language
+#### 2. Port existing Bash shell scripts, if appropriate, to another language
 GitHub Actions supports script execution within its YAML files, whether it be for Bash or other languages. While Bash is useful for container level changes, other items in each repository do not necessarily need to be Bash in and of itself. Having Bash scripts in multiple locations, performing a variety of different tasks, makes maintaining them challenging. Additionally, the additional complexity makes scaling any part of the pipeline difficult. Therefore, any bash script that does not perform container/system level modifications should be ported over to another language, or integrated into the respective application component (i.e. anything related to Document Manager migrations should be in the Document Manager's migration script).
 
 #### 3. Replace SonarQube with Code Climate
